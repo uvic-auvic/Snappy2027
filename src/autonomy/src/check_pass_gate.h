@@ -39,7 +39,7 @@ public:
     }
 
     // Called if the tree interrupts this node (e.g., a higher-priority fallback triggers)
-    void onHalt() override
+    void onHalted() override
     {
         // Clean up: ...
         // ...();

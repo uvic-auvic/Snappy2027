@@ -59,7 +59,7 @@ public:
         return BT::NodeStatus::RUNNING;
     }
 
-    void onHalt() override
+    void onHalted() override
     {
         // Clean up if interrupted
     }
