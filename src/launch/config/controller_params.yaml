@@ -1,7 +1,7 @@
 # uses radians for pitch, roll, and yaw
 controller:
   ros__parameters:
-    target_position: [0.0, 0.0,1.0]
+    target_position: [0.0, 0.0, 0.0]
     target_roll: 0.0
     target_pitch: 0.0
     target_yaw: 0.0
