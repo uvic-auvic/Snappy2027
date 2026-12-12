@@ -99,7 +99,7 @@ class Controller : public rclcpp::Node {
 0,    1,    0,    1,    0,    1,    0,    1,
 0.1301,    0.1653,    0,    0.1653,    -0.1301,    -0.1648,    0,    -0.1648,
 0,    0.3024,    -0.0158,    -0.2977,    0,    -0.2977,    -0.0159,    0.3024,
--0.3041,    0,    -0.2739,    0,    -0.3121,    0,    0.2734,    0; 
+-0.3041,    0,    -0.2739,    0,    -0.3121,    0,    0.2734,    0;
 
             // // Allocate thrusters based on the configuration matrix
             // // Blue Robotics T200 thrusters can achieve ~5.0 kgf backwards and 5.0 kgf forwards
@@ -262,10 +262,10 @@ class Controller : public rclcpp::Node {
         Eigen::VectorXd generate_wrench(Eigen::Vector3d relative_position, Eigen::Quaterniond relative_orientation) {
             Eigen::AngleAxisd aa(relative_orientation);
 
-            Eigen::Vector3d trajectory = aa.angle() * aa.axis();  
-		
+            Eigen::Vector3d trajectory = aa.angle() * aa.axis();
+
 	    //Eigen::Vector3d euler = relative_orientation.toRotationMatrix().eulerAngles(0, 1, 2);
-            
+
 	    float roll = trajectory[0];
             float pitch = trajectory[1];
             float yaw = trajectory[2];//2.0f * std::atan2(relative_orientation.z(), relative_orientation.w());//euler[2];
@@ -544,11 +544,11 @@ class Controller : public rclcpp::Node {
                  msg.position.x,
                  msg.position.y,
                  msg.position.z);
-            */ 
-           
+            */
+
             current_position.x() = target_position.x();
             current_position.y() = target_position.y();
-            current_position.z() = msg.position.z;    
+            current_position.z() = msg.position.z;
 
             current_orientation = Eigen::Quaterniond(
                 msg.orientation.w,
